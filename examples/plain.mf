@@ -1,0 +1,1 @@
+% Minimal plain stub for the one-glyph example.

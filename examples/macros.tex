@@ -1,0 +1,8 @@
+% Primitive TeX definitions: no Plain TeX or LaTeX format.
+\font\tenrm=cmr10
+\tenrm
+\def\word{office}
+\def\twice#1{#1 #1}
+\def\page#1{\shipout\hbox{#1}}
+\page{\twice{\word}}
+\end

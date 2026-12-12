@@ -1,0 +1,6 @@
+% The dvitar job defines and selects the rendering mode before this input.
+mode_setup;
+beginchar("O",6pt#,7pt#,0pt#);
+pickup pencircle scaled 0.8pt;
+draw (0,0)--(w,0)--(w,h)--(0,h)--cycle;
+endchar;

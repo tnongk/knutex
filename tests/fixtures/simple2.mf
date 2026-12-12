@@ -1,0 +1,19 @@
+% Second minimal METAFONT subset font for the multi-font TFM test.
+% Distinct widths and depths from simple.mf so positions are identifiable.
+beginchar("B", 8pt#, 7pt#, 1pt);
+pickup pencircle scaled 0.8pt;
+draw (0,0) -- (0,h);
+draw (0,h) -- (w,h/2) -- (0,0);
+draw (0,h/2) -- (w,h/2);
+endchar;
+
+beginchar("W", 9pt#, 6pt#, 0pt);
+pickup pencircle scaled 0.8pt;
+draw (0,h) -- (w/4,0) -- (w/2,h/2) -- (w*3/4,0) -- (w,h);
+endchar;
+
+beginchar("X", 5pt#, 7pt#, 0pt);
+pickup pencircle scaled 0.8pt;
+draw (0,0) -- (w,h);
+draw (0,h) -- (w,0);
+endchar;

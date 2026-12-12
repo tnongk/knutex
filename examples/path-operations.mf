@@ -1,0 +1,19 @@
+% A cubic arch, split and reflected through path operations.
+beginchar("O", 6pt#, 7pt#, 0pt);
+pickup pencircle scaled 0.4pt;
+path arch, middle;
+transform T, U;
+arch := (0,0)..controls (0,6pt) and (6pt,6pt)..(6pt,0);
+middle := subpath (0.125,0.875) of arch;
+T := identity xscaled 0.8 yscaled 0.9 slanted 0.15 shifted (0.2pt,0.2pt);
+U := inverse T;
+% Exercise the round trip as well as the final transform.
+middle := middle transformed T;
+middle := middle transformed U;
+draw middle transformed T;
+draw (reverse middle) yscaled -1 shifted (0,6pt);
+point a, b;
+a := point 0 of middle;
+b := point (length middle) of middle;
+draw a--b;
+endchar;

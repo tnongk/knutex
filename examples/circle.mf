@@ -1,0 +1,5 @@
+% One-glyph METAFONT source for the shortest dvitar -> PDF path.
+beginchar("O", 6pt#, 6pt#, 0pt);
+pickup pencircle scaled 0.8pt;
+draw (w/2,h) .. (w,h/2) .. (w/2,0) .. (0,h/2) .. cycle;
+endchar;

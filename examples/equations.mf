@@ -1,0 +1,22 @@
+% Solve a pair of scalar coordinates in a local macro, then return a path.
+vardef intersection(expr sum, difference) =
+  numeric x,y;
+  x+y=sum;
+  x-y=difference;
+  (x,y)
+enddef;
+
+vardef outline(expr extent) =
+  pair corner;
+  path p;
+  corner := intersection(extent,2);
+  p := (0,0)--corner--(0,extent)--cycle;
+  p
+enddef;
+
+beginchar("O", 6pt#, 7pt#, 0pt);
+pickup pencircle scaled 0.4pt;
+path shape;
+shape := outline(6);
+draw shape shifted (0.5pt,0.5pt);
+endchar;

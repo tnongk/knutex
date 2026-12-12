@@ -1,0 +1,4 @@
+*.web -text
+*.mf -text
+trip/** -text
+trap/** -text

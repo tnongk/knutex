@@ -1,0 +1,1 @@
+% Minimal plain stub for the knutex raster test.

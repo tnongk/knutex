@@ -1,0 +1,24 @@
+% Minimal METAFONT subset font for knutex's first raster test.
+% Lines are drawn with a circular pen; beginchar sets w, h and d.
+beginchar("A", 6pt#, 7pt#, 0pt);
+pickup pencircle scaled 0.8pt;
+draw (0,0) -- (w/2,h) -- (w,0);
+draw (w/6,h*0.35) -- (w*5/6,h*0.35);
+endchar;
+
+beginchar("V", 6pt#, 7pt#, 0pt);
+pickup pencircle scaled 0.8pt;
+draw (0,h) -- (w/2,0) -- (w,h);
+endchar;
+
+beginchar("H", 6pt#, 7pt#, 0pt);
+pickup pencircle scaled 0.8pt;
+draw (0,0) -- (0,h);
+draw (w,0) -- (w,h);
+draw (0,h/2) -- (w,h/2);
+endchar;
+
+beginchar("O", 6pt#, 7pt#, 0pt);
+pickup pencircle scaled 0.8pt;
+draw (w/2,h){1,0} .. {0,-1}(w,h/2) .. {-1,0}(w/2,0) .. {0,1}(0,h/2) .. cycle;
+endchar;
