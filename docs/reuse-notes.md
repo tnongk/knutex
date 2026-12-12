@@ -92,9 +92,9 @@ PDF化の実装前に、候補の版と利用条件を確認した。確認はcr
 
 dvipdfmxは日本語DVIの処理やType3・CIDフォントの扱いを学ぶ材料になり得るが、GPLのコードを読んで独自実装へ移す範囲は法的リスクを別途評価する。現時点では、DVIは`tex.web`の仕様と自前の出力、PDFはPDF仕様と`pdf-writer`のAPIに基づいて実装する。
 
-## 8. 意味型付きMetaPost（katametafun）の参照（2026-12-07追加）
+## 8. 意味型付きMetaPost（katametafun_1）の参照（2026-12-07追加）
 
-型付きMetaFunの実装`katametafun`を確認した。MIT License（Copyright 2026 津茶利休）。LuaMetaTeX上のMetaFunへLua前処理で型付き層を載せ、型検査後に通常のMetaFunへ戻してMPLIBで描画する。経路計算・方程式・描画そのものは実装せず、MPLIBへ委譲する。
+型付きMetaFunの実装`katametafun_1`を確認した。MIT License（Copyright 2026 津茶利休）。LuaMetaTeX上のMetaFunへLua前処理で型付き層を載せ、型検査後に通常のMetaFunへ戻してMPLIBで描画する。経路計算・方程式・描画そのものは実装せず、MPLIBへ委譲する。
 
 参照した記録:
 
@@ -107,5 +107,5 @@ knutexへの示唆:
 - 数値は少なくとも`Length`・`Scalar`・`Angle`を区別する意味型を持つべきである。この方針を`mf`の式へ取り込み、`w * w`や`長さ + スカラー`を診断するようにした。
 - `Point`・`Path`・`ClosedPath`を分け、開いた経路への`fill`を型で拒否する方針は、knutexの意味型追跡（D-10）と整合する。このうち`path`/`closedpath`変数と`fill`の閉路検査、`point`/`vector`変数の宣言・加減算・スカラー倍・`shifted`への利用、`transform`型と`transformed`を`mf`へ取り込んだ。
 - 宣言・型注釈・型消去・`untyped`境界・元入力位置の診断は、TeX側の意味型と共通化できる可能性がある。
-- ただしkatametafunはMPLIBを実行系にしており、METAFONTの方程式・Hobby曲線・字形走査は持たない。knutexのMF実装の代替にはならない。
-- katametafunは非公開プロジェクトであり、MIT表示はあるが、コードの取り込みは目的と版を固定して別途判断する。現時点では設計参考にとどめ、依存・同梱は行わない。
+- ただしkatametafun_1はMPLIBを実行系にしており、METAFONTの方程式・Hobby曲線・字形走査は持たない。knutexのMF実装の代替にはならない。
+- katametafun_1にはMIT表示があるが、コードの取り込みは目的と版を固定して別途判断する。現時点では設計参考にとどめ、依存・同梱は行わない。
